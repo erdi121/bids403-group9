@@ -2,50 +2,56 @@
 
 Group No. 9 · BIDS 403 Student Lab · Track C (Streamlit)
 
-## What the app shows (syllabus: 3 KPIs, 1 time series, 1 categorical breakdown)
-- **3 KPIs:** sales (gross sales of SALE lines, Week 8 M01), orders (M04), average order value (M05), each with the change against the previous trading year.
-- **1 time series:** A. monthly sales, this trading year against last (Q1).
-- **1 categorical breakdown:** B. top 8 markets outside the UK (Q2), with the UK share above it.
-- One control: trading year (TY2011 / TY2010). Trading year = December to November (Week 8, L02). December 2011 is left out because the data end on 9 Dec 2011.
+- **App:** https://bids403-group9.streamlit.app
+- **Code:** https://github.com/erdi121/bids403-group9
+
+If the page says the app has gone to sleep, press "Yes, get this app back up!" and wait for it to start.
+
+## What the app shows
+| The syllabus asks for | In the app | Week 1 question it answers |
+|---|---|---|
+| Three KPIs | Sales (gross), orders and average order value, each with the change against the year before | 1 |
+| One time-series chart | A. Monthly trend of sales, orders or order value, this trading year against the last | 1 |
+| One categorical breakdown chart | B. Top 8 markets outside the UK, with the change against the year before | 2 |
+
+1. **Performance:** how do revenue, orders and order value move by month and year on year?
+2. **Markets:** which foreign markets grow fastest, and how many customers carry each? (Customers per market follow on Page 2 in Week 10.)
+
+The layout, colours and chart library (Matplotlib) follow Page 1 of our Week 6 wireframe. The metric definitions are those of our Week 8 sheet: M01 gross sales, M04 orders, M05 average order value, L02 trading year (December to November). December 2011 is left out because the data end on 9 December 2011.
+
+## Run it on a laptop
+1. Install Python 3.11 or newer.
+2. Put `app.py`, `daily_summary.csv` and `requirements.txt` in one folder and open a terminal there.
+3. Run:
+   ```
+   pip install -r requirements.txt
+   python -m streamlit run app.py
+   ```
+4. The app opens in the browser at http://localhost:8501.
 
 ## Files
 | File | What it is |
 |---|---|
 | `app.py` | The Streamlit app |
-| `daily_summary.csv` | One row per day and country (3,160 rows, 110 KB): gross sales, returns, orders |
-| `build_summary.py` | Builds `daily_summary.csv` from the 25 cleaned monthly CSVs of Week 3 |
-| `requirements.txt` | Python packages with the tested versions: streamlit 1.69.0, pandas 3.0.5, altair 6.4.0 |
+| `daily_summary.csv` | One row per day and country (3,160 rows): gross sales, returns, orders. No customer IDs |
+| `build_summary.py` | Makes `daily_summary.csv` from the 25 cleaned monthly CSVs of Week 3 |
+| `requirements.txt` | The tested package versions: streamlit 1.69.0, pandas 3.0.5, matplotlib 3.11.2 |
 
-The app reads the small summary, not the 1-million-line cleaned file, so it starts fast on the free Streamlit Community Cloud.
-Orders can be added across days and countries because every invoice has one date and one country.
+To rebuild the summary, put the 25 unzipped `online_retail_clean_YYYY-MM.csv` files of Week 3 in a folder `data` next to the script and run `python build_summary.py data`.
 
-## Run it on a laptop (backup demo)
-1. Install Python 3.11 or newer.
-2. Put the four files in one folder, open a terminal there and run:
-   ```
-   pip install -r requirements.txt
-   streamlit run app.py
-   ```
-3. The app opens in the browser at http://localhost:8501.
+## Checks
+Every number in the app was recalculated directly from the Week 3 cleaned files, without the summary: all 24 months, the KPIs and the eight markets are the same.
 
-To rebuild the summary: put the 25 `online_retail_clean_YYYY-MM.csv` files (Deliverable Week 3, unzipped) in a folder `data` next to the script, then run `python build_summary.py data`.
-
-## Online version
-- App: https://bids403-group9.streamlit.app (Streamlit Community Cloud)
-- Code: https://github.com/erdi121/bids403-group9
-
-## Checks (all match earlier weeks)
-| Figure (TY2011) | App | Week 6 / Week 8 |
+| TY2011 | App | Earlier weeks |
 |---|---|---|
-| Sales | £9.56m (£9,555,544.80), +1.7% | £9,555,544.80, +1.69% |
-| Orders | 18,956, -4.0% | 18,956, -3.99% |
-| Average order value | £504.09, +5.9% | £504.09, +5.91% |
-| UK share | 84.5% | 84.52% |
-| Netherlands / Ireland / Germany | £272k / £264k / £198k | same (Week 5 J2, Week 6 chart B) |
-| November 2011 / 2010 | £1.45m / £1.43m | £1,452,115.98 / £1,429,700.78 (Week 4 Q1) |
+| Sales | £9.56m, +1.7% | £9,555,544.80, +1.69% (Week 8) |
+| Orders | 18,956, -4.0% | 18,956, -3.99% (Week 8) |
+| Average order value | £504.09, +5.9% | £504.09, +5.91% (Week 8) |
+| November sales | £1.45m | £1,452,115.98 (Week 4, Q1) |
+| Netherlands / Ireland / Germany | £272k +2.4% / £264k -25.2% / £198k +11.5% | the same (Week 5 J2, Week 6 chart B) |
 
 ## Next (Week 10)
-Second page (operational drill-down) and the filters from the Week 6 wireframe: date range, region, country, customer type.
+Page 2, the operational drill-down, and the other filters from the Week 6 wireframe.
 
 Data: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D (CC BY 4.0).
-AI use is recorded in the group's AI Assistance Record (Week 9 row).
+AI use is recorded in the group's AI Assistance Record.
